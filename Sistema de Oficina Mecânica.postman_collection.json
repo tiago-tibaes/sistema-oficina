@@ -1,0 +1,1881 @@
+{
+  "info": {
+    "_postman_id": "9563bd11-2727-477e-a45e-ee490419329e",
+    "name": "Sistema de Oficina Mecânica",
+    "description": "Collection completa da API do Sistema de Oficina Mecânica - Tech Challenge FIAP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45167161",
+    "_collection_link": "https://go.postman.co/collection/45167161-9563bd11-2727-477e-a45e-ee490419329e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Autenticação",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"token\", jsonData.access_token);",
+                  "    console.log(\"Token armazenado: \" + jsonData.access_token);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Clientes",
+      "item": [
+        {
+          "name": "Criar Cliente (PF)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"cliente_id\", jsonData.id);",
+                  "    console.log(\"Cliente ID: \" + jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Luis Silva\",\n  \"email\": \"luis.silva@email.com\",\n  \"telefone\": \"11999999999\",\n  \"cpf\": \"070.680.938-68\",\n  \"cnpj\": null\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clientes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar Cliente (PJ)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Auto Peças LTDA\",\n  \"email\": \"contato@autopecas.com\",\n  \"telefone\": \"1133333333\",\n  \"cpf\": null,\n  \"cnpj\": \"53.113.791/0001-22\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clientes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Clientes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/{{cliente_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "{{cliente_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Silva Atualizado\",\n  \"email\": \"joao.atualizado@email.com\",\n  \"telefone\": \"11988888888\",\n  \"cpf\": \"12345678901\",\n  \"cnpj\": null\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clientes/{{cliente_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "{{cliente_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/{{cliente_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "{{cliente_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Veículos",
+      "item": [
+        {
+          "name": "Criar Veículo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"veiculo_id\", jsonData.id);",
+                  "    console.log(\"Veículo ID: \" + jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"ABC1234\",\n  \"marca\": \"Fiat\",\n  \"modelo\": \"Uno\",\n  \"ano\": 2020,\n  \"clienteId\": \"{{cliente_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/veiculos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "veiculos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Veículos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "veiculos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Veículo por ID",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/{{veiculo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "veiculos",
+                "{{veiculo_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Veículo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"ABC1234\",\n  \"marca\": \"Fiat\",\n  \"modelo\": \"Uno Way\",\n  \"ano\": 2021,\n  \"clienteId\": \"{{cliente_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/{{veiculo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "veiculos",
+                "{{veiculo_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Veículo",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/{{veiculo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "veiculos",
+                "{{veiculo_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Serviços",
+      "item": [
+        {
+          "name": "Criar Serviço",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"servico_id\", jsonData.id);",
+                  "    console.log(\"Serviço ID: \" + jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Troca de Óleo\",\n  \"descricao\": \"Troca de óleo do motor com filtro\",\n  \"preco\": 150.00,\n  \"tempoEstimado\": 30,\n  \"categoria\": \"Manutenção Preventiva\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/servicos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "servicos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Serviços",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/servicos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "servicos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Serviço por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/servicos/{{servico_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "servicos",
+                "{{servico_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Serviço",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Troca de Óleo Premium\",\n  \"descricao\": \"Troca de óleo sintético com filtro\",\n  \"preco\": 250.00,\n  \"tempoEstimado\": 45,\n  \"categoria\": \"Manutenção Preventiva\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/servicos/{{servico_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "servicos",
+                "{{servico_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Serviço",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/servicos/{{servico_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "servicos",
+                "{{servico_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Peças",
+      "item": [
+        {
+          "name": "Criar Peça",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"peca_id\", jsonData.id);",
+                  "    console.log(\"Peça ID: \" + jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Filtro de Óleo\",\n  \"marca\": \"Mann\",\n  \"modelo\": \"W712/75\",\n  \"ano\": 2020,\n  \"categoria\": \"Motor\",\n  \"descricao\": \"Filtro de óleo para motor 1.0\",\n  \"codigo\": \"FILTRO-02\",\n  \"quantidade\": 10,\n  \"garantiaPorKm\": 10000,\n  \"garantiaPorTempo\": 12\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pecas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pecas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Peças",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pecas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pecas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Peça por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pecas/{{peca_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pecas",
+                "{{peca_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Peça",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Filtro de Óleo Premium\",\n  \"marca\": \"Mann\",\n  \"modelo\": \"W712/75\",\n  \"ano\": 2021,\n  \"categoria\": \"Motor\",\n  \"descricao\": \"Filtro de óleo premium para motor 1.0\",\n  \"codigo\": \"FILTRO-001\",\n  \"quantidade\": 15,\n  \"garantiaPorKm\": 15000,\n  \"garantiaPorTempo\": 18\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pecas/{{peca_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pecas",
+                "{{peca_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Peça",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pecas/{{peca_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pecas",
+                "{{peca_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Insumos",
+      "item": [
+        {
+          "name": "Criar Insumo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"insumo_id\", jsonData.id);",
+                  "    console.log(\"Insumo ID: \" + jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Óleo Motor 5W30\",\n  \"marca\": \"Petronas\",\n  \"ano\": 2020,\n  \"descricao\": \"Óleo sintético 5W30\",\n  \"tipoBase\": \"Sintético\",\n  \"viscosidade\": \"5W30\",\n  \"codigo\": \"OLEO-5W30-002\",\n  \"especificacao\": \"API SN Plus\",\n  \"garantiaPorTempo\": 6,\n  \"quantidade\": 20\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/insumos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "insumos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Insumos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/insumos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "insumos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Insumo por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/insumos/{{insumo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "insumos",
+                "{{insumo_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Insumo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Óleo Motor 5W30 Premium\",\n  \"marca\": \"Petronas\",\n  \"ano\": 2022,\n  \"descricao\": \"Óleo sintético premium 5W30\",\n  \"tipoBase\": \"Sintético\",\n  \"viscosidade\": \"5W30\",\n  \"codigo\": \"OLEO-5W30-001\",\n  \"especificacao\": \"API SN Plus\",\n  \"garantiaPorTempo\": 12,\n  \"quantidade\": 25\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/insumos/{{insumo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "insumos",
+                "{{insumo_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Insumo",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/insumos/{{insumo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "insumos",
+                "{{insumo_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. Movimentações de Estoque",
+      "item": [
+        {
+          "name": "Registrar Entrada de Peça",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemId\": \"{{peca_id}}\",\n  \"quantidade\": 5,\n  \"observacao\": \"Compra do fornecedor XYZ\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/estoque/pecas/entrada",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estoque",
+                "pecas",
+                "entrada"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar Saída de Peça",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemId\": \"{{peca_id}}\",\n  \"quantidade\": 2,\n  \"observacao\": \"Utilizado na OS\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/estoque/pecas/saida",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estoque",
+                "pecas",
+                "saida"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Movimentações de Peça",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/estoque/pecas/{{peca_id}}/movimentacoes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estoque",
+                "pecas",
+                "{{peca_id}}",
+                "movimentacoes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar Entrada de Insumo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemId\": \"{{insumo_id}}\",\n  \"quantidade\": 10,\n  \"observacao\": \"Compra em atacado\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/estoque/insumos/entrada",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estoque",
+                "insumos",
+                "entrada"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar Saída de Insumo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemId\": \"{{insumo_id}}\",\n  \"quantidade\": 1,\n  \"observacao\": \"Utilizado na OS\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/estoque/insumos/saida",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estoque",
+                "insumos",
+                "saida"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Movimentações de Insumo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/estoque/insumos/{{insumo_id}}/movimentacoes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estoque",
+                "insumos",
+                "{{insumo_id}}",
+                "movimentacoes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Todas as Movimentações",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/estoque/movimentacoes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estoque",
+                "movimentacoes"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "8. Ordens de Serviço",
+      "item": [
+        {
+          "name": "Criar Ordem de Serviço",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"os_id\", jsonData.id);",
+                  "    console.log(\"OS ID: \" + jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"{{cliente_id}}\",\n  \"veiculoId\": \"{{veiculo_id}}\",\n  \"descricao\": \"Troca de óleo e revisão2\",\n  \"itens\": []\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Ordens de Serviço",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar OS por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico/{{os_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico",
+                "{{os_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adicionar Item à OS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoItem\": \"SERVICO\",\n  \"itemId\": \"{{servico_id}}\",\n  \"descricao\": \"Alinhamento e balanceamento\",\n  \"quantidade\": 1,\n  \"valorUnitario\": 200.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico/{{os_id}}/itens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico",
+                "{{os_id}}",
+                "itens"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Iniciar Diagnóstico",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico/{{os_id}}/iniciar-diagnostico",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico",
+                "{{os_id}}",
+                "iniciar-diagnostico"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Aguardar Aprovação",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico/{{os_id}}/aguardar-aprovacao",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico",
+                "{{os_id}}",
+                "aguardar-aprovacao"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Iniciar Execução",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico/{{os_id}}/iniciar-execucao",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico",
+                "{{os_id}}",
+                "iniciar-execucao"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Finalizar OS",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico/{{os_id}}/finalizar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico",
+                "{{os_id}}",
+                "finalizar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Entregar Veículo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico/{{os_id}}/entregar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico",
+                "{{os_id}}",
+                "entregar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Aprovar Orçamento (Cliente)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico/{{os_id}}/aprovar?clienteId={{cliente_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico",
+                "{{os_id}}",
+                "aprovar"
+              ],
+              "query": [
+                {
+                  "key": "clienteId",
+                  "value": "{{cliente_id}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rejeitar Orçamento (Cliente)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico/{{os_id}}/rejeitar?clienteId={{cliente_id}}&motivo=Custo elevado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico",
+                "{{os_id}}",
+                "rejeitar"
+              ],
+              "query": [
+                {
+                  "key": "clienteId",
+                  "value": "{{cliente_id}}"
+                },
+                {
+                  "key": "motivo",
+                  "value": "Custo elevado"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tempo Médio de Execução",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ordens-servico/metricas/tempo-medio-execucao",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ordens-servico",
+                "metricas",
+                "tempo-medio-execucao"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "9. Orçamentos",
+      "item": [
+        {
+          "name": "Criar Orçamento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"orcamento_id\", jsonData.id);",
+                  "    console.log(\"Orçamento ID: \" + jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ordemServicoId\": \"{{os_id}}\",\n  \"clienteId\": \"{{cliente_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Orçamentos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Orçamento por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "{{orcamento_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Orçamento por OS",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/ordem-servico/{{os_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "ordem-servico",
+                "{{os_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Orçamentos por Cliente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/cliente/{{cliente_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "cliente",
+                "{{cliente_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Aguardando Aprovação",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/aguardando-aprovacao",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "aguardando-aprovacao"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adicionar Item ao Orçamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoItem\": \"SERVICO\",\n  \"itemId\": \"{{servico_id}}\",\n  \"descricao\": \"Troca de óleo completo\",\n  \"quantidade\": 1,\n  \"valorUnitario\": 250.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/itens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "{{orcamento_id}}",
+                "itens"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remover Item do Orçamento",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/itens/{{item_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "{{orcamento_id}}",
+                "itens",
+                "{{item_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Enviar Orçamento (Padrão)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/enviar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "{{orcamento_id}}",
+                "enviar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Enviar Orçamento (Custom)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diasValidade\": 15\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/enviar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "{{orcamento_id}}",
+                "enviar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Aprovar Orçamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"{{cliente_id}}\",\n  \"observacao\": \"Autorizado para execução\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/aprovar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "{{orcamento_id}}",
+                "aprovar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rejeitar Orçamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"{{cliente_id}}\",\n  \"observacao\": \"Valor acima do esperado\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/rejeitar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "{{orcamento_id}}",
+                "rejeitar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancelar Orçamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orcamentos/{{orcamento_id}}/cancelar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orcamentos",
+                "{{orcamento_id}}",
+                "cancelar"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cliente_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "veiculo_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "servico_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "peca_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "insumo_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "os_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orcamento_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

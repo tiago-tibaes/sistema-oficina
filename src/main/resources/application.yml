@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: sistema-oficina
+
+  # Profile default (dev). Can be overridden by env var SPRING_PROFILES_ACTIVE
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  # JPA common
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+
+  # Flyway common location (enabled per-profile)
+  flyway:
+    locations: classpath:db/migration
+
+# SpringDoc OpenAPI / Swagger
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    disable-swagger-default-url: true
+  show-actuator: false
